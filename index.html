@@ -264,7 +264,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='7 · Dec 18';
+const VER='8 · Dec 18';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -318,13 +318,24 @@ const bmWhr=()=>{const w=bmLast('waist'),h=bmLast('hip');return w&&h&&h.v>0?w.v/
 const bmCh=k=>{const c=bmLast(k),p=bmPrev(k);return c&&p&&Math.round((c.v-p.v)*10)?`<em>${arrow(c.v-p.v)} ${f1(Math.abs(c.v-p.v))}</em>`:''};
 const bmTile=k=>{const c=bmLast(k);return `<button class="mt" data-a="bmd" data-i="${k}"><small>${esc(bmName(k))}</small><b>${c?f1(c.v):'—'}${c?`<span> ${bmU()}</span>`:''}</b>${bmCh(k)}</button>`};
 const bmFig=()=>{const has=k=>!!bmLast(k),tape=(k,x1,x2,y)=>has(k)?`<path d="M${x1} ${y} Q${(x1+x2)/2} ${y+4} ${x2} ${y}" fill="none" style="stroke:var(--coral)" stroke-width="1.6" stroke-dasharray="2.5 2"/>`:'';
-return `<svg viewBox="0 0 100 262" role="img" aria-label="Body outline"><defs><linearGradient id="bmg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="262"><stop offset="0" style="stop-color:var(--hero1)"/><stop offset="1" style="stop-color:var(--hero2)"/></linearGradient></defs><g fill="url(#bmg)" style="stroke:var(--leaf);stroke-opacity:.35" stroke-width="1">
-<circle cx="50" cy="7" r="5.5"/><ellipse cx="50" cy="21" rx="10.5" ry="12.5"/><path d="M45.5 31h9l1 10h-11z"/>
-<path d="M50 39c8 0 16 1 20.5 5 3 3 .5 13-3 19.5-2.6 9-5 19-5 28 0 9.5 7 15.5 7 26 0 8-3.5 14.5-9.5 16.5L50 136l-10-2c-6-2-9.5-8.5-9.5-16.5 0-10.5 7-16.5 7-26 0-9-2.4-19-5-28C29 57 26.5 47 29.5 44c4.5-4 12.5-5 20.5-5z"/>
-<path d="M70.5 45c5 9 6.5 22 7 34 .5 13 2.5 25 3.5 39 .3 4-4 5-4.8 1-2.2-13-5-25-6-37-.6-8-1.6-16-2.7-22z"/><path d="M29.5 45c-5 9-6.5 22-7 34-.5 13-2.5 25-3.5 39-.3 4 4 5 4.8 1 2.2-13 5-25 6-37 .6-8 1.6-16 2.7-22z"/>
-<path d="M51 134l17.5-8c1.5 20-1.5 42-4.5 64-2 17-2.5 36-3 54h-7c-.5-18-1-37-2-54-.8-20-1-38-1-56z"/><path d="M49 134l-17.5-8c-1.5 20 1.5 42 4.5 64 2 17 2.5 36 3 54h7c.5-18 1-37 2-54 .8-20 1-38 1-56z"/>
-<ellipse cx="57.5" cy="256" rx="5.5" ry="3"/><ellipse cx="42.5" cy="256" rx="5.5" ry="3"/></g>
-${tape('neck',45.5,54.5,35)}${tape('shoulder',29,71,46)}${tape('chest',32,68,62)}${tape('waist',38,62,90)}${tape('abdomen',37,63,101)}${tape('hip',31,69,118)}${tape('lbicep',21,29,70)}${tape('rbicep',71,79,70)}${tape('lthigh',33,49,150)}${tape('rthigh',51,67,150)}${tape('lcalf',38,47,208)}${tape('rcalf',53,62,208)}</svg>`};
+/* Her figure: skin, brown hair in a top bun, sage sports bra and shorts. Right arm and leg are drawn once and mirrored. */
+const SK='#f3c6a0',SK2='#e3a982',HR='#7b5034',HR2='#5e3a24',OF='#8fae6c',OF2='#74925a',MI='matrix(-1 0 0 1 100 0)';
+return `<svg viewBox="0 0 100 268" role="img" aria-label="Body chart"><defs><path id="bmfa" d="M72.5 59c5 .6 7.4 4.5 7 11-.6 10 1.2 22 2 34 .8 12 1.6 24 1.8 32.5.2 6-.6 12.5-2.6 13.5-2 .9-3.6-1.2-3.8-4.5-.4-8-1.2-19-2.2-30.5-1-12-2.6-22-4.2-31.5z"/><path id="bmfl" d="M50.6 128h23.6c.6 16-1.8 32-3.8 48-1.4 11-3.6 19-3.4 27 .2 9 2.4 20 1.4 33-.5 6.5-1.3 11.5-1.8 15H59c-.6-5-1.2-11-1.5-19-.4-10-2.2-20-2.8-29-.6-9-2.6-21-3.4-34-.5-12-.8-28-.7-41z"/></defs>
+<ellipse cx="50" cy="261" rx="34" ry="4.5" style="fill:var(--leaf);opacity:.16"/>
+<g fill="${SK}"><use href="#bmfa"/><use href="#bmfa" transform="${MI}"/><use href="#bmfl"/><use href="#bmfl" transform="${MI}"/><ellipse cx="62.5" cy="255.5" rx="5" ry="3.2"/><ellipse cx="37.5" cy="255.5" rx="5" ry="3.2"/>
+<rect x="44.7" y="42" width="10.6" height="13" rx="4"/>
+<path d="M44 52h12c7 1.5 14 2.5 17.5 6.5 2.6 3-.5 13-2.8 20.5-2 7-4 15-4 22 0 6 4 10 6 16v12H25.3v-12c2-6 6-10 6-16 0-7-2-15-4-22C25 71.5 21.9 61.5 24.5 58.5 28 54.5 37 53.5 44 52z"/></g>
+<path d="M44.8 50.5c3 2.4 7.4 2.4 10.4 0" fill="none" stroke="${SK2}" stroke-width="1.1" stroke-linecap="round"/><circle cx="50" cy="99" r=".8" fill="${SK2}"/>
+<path fill="${OF}" d="M32.6 103h34.8c2.6 5 6.2 10.5 7.2 18 .7 6 .8 14 .9 23.5-8 .8-16.5 1-24.2.6-.4-4.2-.8-7.2-1.3-9.4-.5 2.2-.9 5.2-1.3 9.4-7.7.4-16.2.2-24.2-.6.1-9.5.2-17.5.9-23.5 1-7.5 4.6-13 7.2-18z"/>
+<path d="M33.2 106.5h33.6M50 107v27" fill="none" stroke="${OF2}" stroke-width="1.1"/>
+<path d="M40.6 59.6l-.9-6M59.4 59.6l.9-6" stroke="${OF}" stroke-width="2.6" stroke-linecap="round"/>
+<path fill="${OF}" d="M29.6 70c2.5-5 6.5-8.5 10.6-10.6 1.6 6 5 9.4 9.8 9.4s8.2-3.4 9.8-9.4c4.1 2.1 8.1 5.6 10.6 10.6.4 7-.6 13.5-1.8 20H31.4c-1.2-6.5-2.2-13-1.8-20z"/>
+<path d="M31.6 86.5h36.8" stroke="${OF2}" stroke-width="1.1"/>
+<circle cx="50" cy="9.5" r="6.8" fill="${HR}"/><path d="M45 14c3 1.5 7 1.5 10 0" fill="none" stroke="${HR2}" stroke-width="1.2" stroke-linecap="round"/>
+<ellipse cx="37.9" cy="32" rx="2" ry="3" fill="${SK}"/><ellipse cx="62.1" cy="32" rx="2" ry="3" fill="${SK}"/><ellipse cx="50" cy="30" rx="12.3" ry="15.3" fill="${SK}"/>
+<path fill="${HR}" d="M37.4 33C36 21.5 41.5 14.5 50 14.5S64 21.5 62.6 33c-.7-3.4-1.8-6-3.3-8-4.2 2.4-11.5 2.2-16.2-1.6-2.8 2.2-4.8 5.4-5.7 9.6z"/>
+<path d="M38.3 31.5c-1.2 3.6-.7 7.2 1 9.6M61.7 31.5c1.2 3.6.7 7.2-1 9.6" fill="none" stroke="${HR}" stroke-width=".9" stroke-linecap="round"/>
+${tape('neck',44.7,55.3,49)}${tape('shoulder',24,76,59)}${tape('chest',30,70,76)}${tape('waist',32.5,67.5,93)}${tape('abdomen',33,67,100)}${tape('hip',25,75,124)}${tape('lbicep',20.5,29.5,80)}${tape('rbicep',70.5,79.5,80)}${tape('lthigh',27.2,48.8,152)}${tape('rthigh',51.2,72.8,152)}${tape('lcalf',32.2,44.5,215)}${tape('rcalf',55.5,67.8,215)}</svg>`};
 const bmWhrCard=()=>{const r=bmWhr(),lo=.65,hi=1,P=v=>(v-lo)/(hi-lo)*100,pos=r==null?null:Math.min(100,Math.max(0,P(r)));
 return `<div class="card"><div class="gl"><b style="font:700 18px var(--fd)">Waist-to-hip ratio</b><span class="val2">${r==null?'—':r.toFixed(2)}</span></div>
 <div class="whr"><i class="w1" style="width:${P(.8)}%"></i><i class="w2" style="width:${P(.85)-P(.8)}%"></i><i class="w3" style="width:${100-P(.85)}%"></i><s style="left:${P(.8)}%">0.80</s><s style="left:${P(.85)}%">0.85</s>${pos!=null?`<b style="left:${pos}%" aria-hidden="true"></b>`:''}</div>
