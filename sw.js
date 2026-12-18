@@ -1,10 +1,11 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v2';
+const CACHE = 'mb-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the phone's 10-minute saved copy, so a new version is really new.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,7 +22,8 @@ self.addEventListener('fetch', e => {
   // The app page: try the internet first so updates show up, fall back to the saved copy offline.
   if (req.mode === 'navigate' && url.origin === self.location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      // no-cache: always ask the site whether the page changed (a quick check) instead of using a saved copy.
+      fetch(new Request(url.href, { cache: 'no-cache', credentials: 'same-origin' })).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put('./index.html', copy));
         return res;
