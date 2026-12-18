@@ -1,6 +1,6 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v6';
+const CACHE = 'mb-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
