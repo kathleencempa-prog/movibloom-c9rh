@@ -1,6 +1,6 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v10';
+const CACHE = 'mb-v11';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/water.png', './icons/protein.png', './icons/calories.png', './icons/workout.png'];
 
