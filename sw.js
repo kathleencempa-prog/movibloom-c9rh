@@ -1,6 +1,6 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v1';
+const CACHE = 'mb-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // The app page: try the internet first so updates show up, fall back to the saved copy offline.
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && url.origin === self.location.origin) {
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
