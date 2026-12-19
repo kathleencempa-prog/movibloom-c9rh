@@ -1,6 +1,6 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v27';
+const CACHE = 'mb-v28';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/water.png', './icons/protein.png', './icons/calories.png', './icons/workout.png', './icons/supplements.png',
   './icons/menstrual.png', './icons/follicular.png', './icons/ovulation.png', './icons/luteal.png', './icons/sl-rested.jpg', './icons/sl-fair.jpg', './icons/sl-low.jpg', './icons/sl-woke.jpg', './icons/sl-day.jpg', './icons/sl-afternoon.jpg', './icons/sl-evening.jpg', './icons/sl-bed.jpg', './icons/sl-mask.jpg', './icons/sl-list.jpg', './icons/sl-goal.jpg'];
