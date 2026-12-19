@@ -171,6 +171,8 @@ const fixc=()=>{S.cycle=Object.assign({periods:[],len:28,plen:5,fertile:false,sy
 const fixs=()=>{S.sleep=Object.assign({goal:480,log:{},done:{},fx:[]},S.sleep||{});if(!S.sleep.steps)S.sleep.steps=[['prep','Prepare for tomorrow'],['supp','Take evening supplements'],['skin','Complete evening skincare'],['stretch','Gentle stretching'],['phone','Put away my phone'],['read','Read for 15 minutes'],['lights','Turn off the lights']].map(([id,n])=>({id,n}))};fixs();
 const save=()=>{try{localStorage.setItem('mb',JSON.stringify(S))}catch(e){}},uid=()=>Math.random().toString(36).slice(2,9);
 const day=x=>{x=x||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+/* the first day sleep counts toward the flower; '' means switched off */
+const szFrom=()=>{if(S.sleep.from===undefined){S.sleep.from=day();save()}};szFrom();
 let tab='today',filt='all',q='',cal=new Date(),E,P,F,DK;const urls={};
 const db=new Promise(r=>{try{const o=indexedDB.open('mb',1);o.onupgradeneeded=()=>o.result.createObjectStore('v');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
 const idb=async(m,k,v)=>{const d=await db;if(!d)return;return new Promise(r=>{try{const s=d.transaction('v',m==='get'?'readonly':'readwrite').objectStore('v');const o=m==='get'?s.get(k):m==='put'?s.put(v,k):s.delete(k);o.onsuccess=()=>r(o.result);o.onerror=()=>r()}catch(e){r()}})};
@@ -179,7 +181,7 @@ const L=d=>S.log[d]||(S.log[d]={water:0,protein:0,cal:0,supp:[],done:[]});
 const COL=['','#f6c49b','#e8d27a','#f2a6aa','#a9d3f1','#cdb7ea'],WHEN=[['Morning','08:00'],['Noon','12:00'],['Evening','18:00'],['Night','21:00']],FORMS=['tablet','capsule','softgel','gummy','scoop','drop'],UNITS=['mg','g','mcg','IU'];
 const suppDay=(s,d)=>!s.days||s.days.includes(new Date(d+'T12:00:00').getDay());
 const suppAmt=s=>[s.strength&&`${s.strength} ${s.sunit||'mg'}`,s.dose&&`${s.dose} ${s.form?(s.dose>1?(s.form==='gummy'?'gummies':s.form+'s'):s.form):''}`.trim()].filter(Boolean).join(' · ')||s.amt||'';
-const stats=d=>{const l=S.log[d]||{water:0,protein:0,supp:[]},g=S.goals;let t=0,n=0;if(g.water>0){t++;if(l.water>=g.water)n++}if(g.protein>0){t++;if(l.protein>=g.protein)n++}if(g.steps>0){t++;if(((l.health||{}).steps||0)>=g.steps)n++}S.supps.filter(x=>suppDay(x,d)).forEach(s=>{t++;if(l.supp.includes(s.id))n++});return{done:n,total:t}};
+const stats=d=>{const l=S.log[d]||{water:0,protein:0,supp:[]},g=S.goals;let t=0,n=0;if(g.water>0){t++;if(l.water>=g.water)n++}if(g.protein>0){t++;if(l.protein>=g.protein)n++}if(g.steps>0){t++;if(((l.health||{}).steps||0)>=g.steps)n++}if(S.sleep.from&&d>=S.sleep.from){t++;const e=S.sleep.log[d];if(e&&szM(e)>=S.sleep.goal)n++}S.supps.filter(x=>suppDay(x,d)).forEach(s=>{t++;if(l.supp.includes(s.id))n++});return{done:n,total:t}};
 const pct=d=>{const s=stats(d);return s.total?Math.round(s.done/s.total*100):0};
 const fmt=s=>{s=Math.max(0,Math.round(+s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 /* flower art */
@@ -287,7 +289,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='20 · Dec 18';
+const VER='21 · Dec 18';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -587,8 +589,8 @@ szup:i=>{szER();i=+i;[SZE[i-1],SZE[i]]=[SZE[i],SZE[i-1]];szES()},
 szrm:i=>{szER();SZE.splice(+i,1);szES()},
 szad:()=>{szER();SZE.push({id:uid(),n:''});szES();const el=$('#sze_'+(SZE.length-1));if(el)el.focus()},
 szes:()=>{szER();S.sleep.steps=SZE.map(x=>({id:x.id,n:x.n.trim()})).filter(x=>x.n);save();A.sx();R()},
-szgo:()=>sheet(`<h2>Sleep goal</h2><label class="f">Hours per night<input id="sz_g" type="number" inputmode="decimal" step="0.25" min="1" max="16" value="${S.sleep.goal/60}"></label><p id="sz_gm" class="mut" role="status"></p><div class="row"><button data-a="sx">Cancel</button><button class="pb" data-a="szgs">Save goal</button></div>`),
-szgs:()=>{const v=parseFloat($('#sz_g').value);if(!(v>=1&&v<=16)){$('#sz_gm').textContent='Enter hours between 1 and 16, like 7.5.';return}S.sleep.goal=Math.round(v*60);save();A.sx();R()}
+szgo:()=>sheet(`<h2>Sleep goal</h2><label class="f">Hours per night<input id="sz_g" type="number" inputmode="decimal" step="0.25" min="1" max="16" value="${S.sleep.goal/60}"></label><label class="ck"><input id="sz_c" type="checkbox" ${S.sleep.from?'checked':''}>Count sleep toward my daily flower</label><p id="sz_gm" class="mut" role="status"></p><div class="row"><button data-a="sx">Cancel</button><button class="pb" data-a="szgs">Save goal</button></div>`),
+szgs:()=>{const v=parseFloat($('#sz_g').value);if(!(v>=1&&v<=16)){$('#sz_gm').textContent='Enter hours between 1 and 16, like 7.5.';return}S.sleep.goal=Math.round(v*60);const on=$('#sz_c').checked;if(on!==!!S.sleep.from)S.sleep.from=on?day():'';save();A.sx();R()}
 };
 document.addEventListener('input',e=>{const i=e.target.id;if(/^szq_[bw]$/.test(i)&&SZD){SZD[i.slice(-1)]=e.target.value;$('#szq_t').textContent=SZD.b&&SZD.w?szH(szM(SZD)):'…'}if(/^sz_(b|w|l|a)$/.test(i)&&SZ){szRead();$('#sz_t').textContent=SZ.b&&SZ.w?szH(szM(SZ)):'…'}});
 document.addEventListener('change',e=>{if(e.target.id==='sz_d'&&e.target.value)szlog(e.target.value)});
@@ -744,7 +746,7 @@ cdy:k=>{DK=k;const pl=S.plan[k]||[];sheet(`<h2>${dlabel(k,1)}</h2>${S.cycle.sym[
 sd:()=>{S.plan[DK]=[...document.querySelectorAll('[name=dp]:checked')].map(x=>x.value);save();A.sx();R()},
 sg:()=>{sgv();A.sx();R()},
 cb:()=>{const t=$('#bk');t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{})}catch(e){}},
-rb:()=>{try{const o=JSON.parse($('#bk').value);if(o&&Array.isArray(o.clips)){S=Object.assign(D(),o);mig();fixc();fixs();save();A.sx();R()}}catch(e){$('#bk').value='That text isn’t a valid backup.'}}
+rb:()=>{try{const o=JSON.parse($('#bk').value);if(o&&Array.isArray(o.clips)){S=Object.assign(D(),o);mig();fixc();fixs();szFrom();save();A.sx();R()}}catch(e){$('#bk').value='That text isn’t a valid backup.'}}
 };
 document.addEventListener('click',e=>{const ch=e.target.closest('#wch');if(ch&&WP.length){const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*340;let bi=0;WP.forEach((q,i)=>{if(Math.abs(q.x-x)<Math.abs(WP[bi].x-x))bi=i});wsel(bi);return}const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.i)});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[role=button][data-a]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
