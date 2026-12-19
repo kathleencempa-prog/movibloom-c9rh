@@ -357,7 +357,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='37 · Dec 19';
+const VER='38 · Dec 19';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -891,12 +891,12 @@ const bar=(v,gl,c)=>`<div class="bar${c||''}"><i style="width:${gl>0?Math.min(10
 return `<div class="hero">${decor(190,-12)}${decor2(70,20)}<div class="row"><div class="brand">${logo(28)}movibloom.</div><button class="glass" data-a="gear">Goals</button></div><h1>${now.toLocaleDateString('en',{weekday:'long'})}</h1><p>${now.toLocaleDateString('en',{month:'long',day:'numeric'})}</p><p class="tg">Move. Grow. Bloom.</p></div>
 <div class="wk">${wk}</div>
 <div class="card bl">${bloom(p,128)}<div><div class="pc">${p}%</div><div class="lbl">${st.done} of ${st.total} goals done</div><div class="lbl">${msg}</div>${p>=100?`<div class="medal">${bloom(100,24,6)}Daily medal earned</div>`:''}</div></div>
-${wrCard()||gdCard()||ixCard()||bkNudge()}<h3>Today’s workout</h3>${woCard(d,pl)}
+${ixTop()}<h3>Today’s workout</h3>${woCard(d,pl)}
 <h3>Daily goals</h3><div class="goals">
 ${hyCard(l,g,bar(l.water,g.water,' sk'))}
 ${!tuO('protein')?tuS('protein',pshaker(l.protein,g.protein),'Protein',`${l.protein} of ${g.protein} g`,'',`<div class="tuq">${bar(l.protein,g.protein,' pk')}</div>`):`<div class="card${TUA==='protein'?' tua':''}" id="tu_protein"><div class="gl"><small class="it">${pshaker(l.protein,g.protein)}Protein</small><span class="tug"><button class="plain" data-a="eg" data-i="protein">Edit goal</button>${tuC('protein','Protein')}</span></div><div class="val">${l.protein}<span> / ${g.protein} g</span></div>${bar(l.protein,g.protein,' pk')}<div class="row"><input id="in_protein" type="number" inputmode="decimal" placeholder="grams" aria-label="Protein grams to add"><button class="pb" data-a="add" data-i="protein">Add</button></div></div>`}
 ${!tuO('cal')?tuS('cal',cbowl(l.cal,g.cal),'Calories',`${l.cal} of ${g.cal} kcal`,'',`<div class="tuq">${bar(l.cal,g.cal,' sn')}<button class="pb" data-a="fda" data-i="">Add a meal</button></div>`):`<div class="card${TUA==='cal'?' tua':''}" id="tu_cal"><div class="gl"><small class="it">${cbowl(l.cal,g.cal)}Calories</small><span class="tug"><button class="plain" data-a="eg" data-i="cal">Edit goal</button>${tuC('cal','Calories')}</span></div><div class="val">${l.cal}<span> / ${g.cal} kcal</span></div>${bar(l.cal,g.cal,' sn')}${fdcard(d)}<div class="row"><input id="in_cal" type="number" inputmode="decimal" placeholder="or just kcal" aria-label="Calories to add, use a minus number to subtract"><button data-a="add" data-i="cal">Add</button></div></div>`}</div>
-${jyCard(d)}${szcard()}${dwcard()}${hcard(l,g)}${bodycard()}${ccard()}${suppSec(l,sp,nx)}${ixBtn()}`}
+${jyCard(d)}${szcard()}${dwcard()}${hcard(l,g)}${bodycard()}${ccard()}${suppSec(l,sp,nx)}`}
 /* her cups and bottles, drawn small: b bottle, t tumbler, m mug, g glass */
 const HYS={b:'Bottle',t:'Tumbler',m:'Mug',g:'Glass'},hyFl=(x,y,c)=>`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(i=>`<ellipse cy="-2.700" rx="1.800" ry="2.500" transform="rotate(${i*72})" fill="${c}"/>`).join('')}<circle r="1.500" fill="#ffd23f"/></g>`;
 const hyIc=(s,w)=>`<svg viewBox="0 0 40 40" width="${w}" height="${w}" aria-hidden="true">${{
@@ -1185,9 +1185,11 @@ ${k==='body'?ixBy():''}${gr.length?`<h3>Still growing</h3><div class="card ixl">
 ${['sleep','skin'].includes(k)?`<p class="mut">${L[1]} also shows early hints from just a few days. This page waits until it’s surer.</p>`:''}${l.length?'<p class="mut" style="font-size:13px">These come only from what you’ve logged in the last six months. Two things happening together doesn’t mean one causes the other, and none of this is medical advice.</p>':''}<div class="row">${L?`<button data-a="${L[0]}">${L[1]}</button>`:'<span></span>'}<button data-a="sx">Close</button></div>`)}
 /* one a day on Today, only from sleep, food and workouts; cycle, body and skin stay inside */
 const ixDay=()=>{const l=ixAll().r.filter(x=>!x.sy&&x.p.every(p=>['sleep','food','move'].includes(p)));return l.length?l[diffD('2026-01-01',day())%l.length].f:''};
-const ixBtn=()=>{const n=ixAll().r.length;return `<button class="dwp" data-a="ixs" data-i="" style="margin-top:26px">${bloom(100*mean(IXA.map(a=>Math.min(1,ixQ(a[0])))),46,6)}<span style="flex:1"><small>Insights</small><br><b>${ixDay()||(n?'Little things movibloom noticed':'See how your days connect')}</b>${n>1?`<br><small>${n} in all</small>`:''}</span><span aria-hidden="true">›</span></button>`};
+const ixBtn=()=>{const n=ixAll().r.length;return `<button class="dwp" data-a="ixs" data-i="" style="margin:10px 0">${bloom(100*mean(IXA.map(a=>Math.min(1,ixQ(a[0])))),46,6)}<span style="flex:1"><small>Insights</small><br><b>${ixDay()||(n?'Little things movibloom noticed':'See how your days connect')}</b>${n>1?`<br><small>${n} in all</small>`:''}</span><span aria-hidden="true">›</span></button>`};
 /* on Today it never says what was noticed, only that something was */
 const ixCard=()=>ixNew().some(x=>!S.ix.no[x.k])?`<div class="card wrc"><div class="szh">${bloom(100,56,6)}<div><small>Insights</small><b>movibloom noticed something new.</b></div></div><div class="row" style="margin-bottom:0"><button data-a="ixn">Not now</button><button class="pb" data-a="ixs" data-i="">Show me</button></div></div>`:'';
+/* Insights sits right under the daily flower; when its "something new" card is showing, that card takes its place */
+const ixTop=()=>{const a=wrCard()||gdCard(),b=a?'':ixCard();return b||ixBtn()+(a||bkNudge())};
 const ixA={ixs:k=>{ixs(k);R()},ixn:()=>{ixNew().forEach(x=>{S.ix.no[x.k]=1});save();R()}};
 /* Monthly garden: one flower per day, planted by week and weekday like the Calendar, so a tap opens that day. Nothing is stored; it is drawn from the days themselves. Days before her first log stay bare, quiet days are sprouts, then bud, flower, and full bloom at 100%. */
 let GDM='';const gdK=d=>d.slice(0,7),gdStep=(m,n)=>{const[y,k]=m.split('-').map(Number);return gdK(day(new Date(y,k-1+n,1)))},gdNm=(m,y)=>pdt(m+'-01').toLocaleDateString('en',y?{month:'long',year:'numeric'}:{month:'long'});
