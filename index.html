@@ -357,7 +357,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='38 · Dec 19';
+const VER='39 · Dec 19';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -1117,7 +1117,9 @@ const wrCard=()=>{const s=wrDue();return s?`<div class="card wrc"><div class="sz
 /* Insights: patterns across the trackers, worked out fresh from her own logs. Only S.ix={see:{key:day shown}, no:{key:1 card dismissed}} is stored.
 ixT compares two kinds of days. It speaks up only with enough of each, a difference she would notice (min), one far larger than her usual ups and downs (3.9 standard errors; 2.6 once she has seen it, so it doesn't flicker), and the same direction in the older and the newer half of her notes. Each check = {id,p petals,n name,q how ready 0-1,go what is still needed,r results}. Calories are left out on purpose. */
 const IXA=[['sleep','Sleep','#dccdf1'],['cycle','Cycle','#f6c6d3'],['food','Nutrition','#f8dbae'],['body','Body','#cfe2f5'],['skin','Skincare','#f7d5d0'],['move','Workout','#d0e8bb']],IXD=180;
-const ixNm=k=>IXA.find(x=>x[0]===k)[1],ixIc=k=>{if(k==='skin'){const x=DWL,j=dwjar(1,1);DWL=x;return j}return `<img class="ic" src="icons/${{sleep:'sleep.png',cycle:'ovulation.png',food:'calories.png',body:'body.jpg',move:'workout.png'}[k]}" alt="">`};
+const ixNm=k=>IXA.find(x=>x[0]===k)[1],/* the very same pictures her sections show on Today right now, levels and all */
+ixIc=k=>{const im=s=>`<img class="ic" src="icons/${s}" alt="">`;if(k==='skin'){const x=DWL,c=dwCt(dwV(),szN());DWL=null;const j=dwjar(c.n,c.t);DWL=x;return j}if(k==='food'){const x=CLV;CLV=null;const j=cbowl((S.log[day()]||{}).cal||0,S.goals.cal);CLV=x;return j}
+if(k==='sleep'){const p=szPh().k;return im(`sl-${p==='sleep'?'mask':p}.jpg`)}if(k==='cycle'){const t=cstat();return im(`${PHS[t.last?phNow(t).i:2][0]}.png`)}return im(k==='move'?`wo-${woSt()}.jpg`:'body.jpg')};
 function ixT(o){const a=o.v.filter(x=>x[2]),b=o.v.filter(x=>!x[2]),V=x=>mean(x.map(y=>y[1])),nd=[[o.a,a.length],[o.b,b.length]],go=nd.filter(([w,n])=>n<w[0]).map(([w,n])=>`${w[0]-n} more ${w[0]-n===1?w[1]:w[2]}`).join(' and '),c={id:o.id,p:o.p,n:o.n,q:nd.reduce((t,[w,n])=>t+Math.min(1,n/w[0])/2,0),go,r:[]};if(go)return c;
 const m=V(o.v),n=o.v.length,df=V(a)-V(b),se=Math.sqrt(o.v.reduce((t,x)=>t+(x[1]-m)**2,0)/(n-1)*(1/a.length+1/b.length)),k=o.id+(df>0?'+':'-');if(Math.abs(df)<o.min||Math.abs(df)<(S.ix.see[k]?2.6:3.9)*se)return c;
 const s=[...o.v].sort((x,y)=>x[0]<y[0]?-1:1),h=n>>1;if(![s.slice(0,h),s.slice(h)].every(z=>{const p=z.filter(x=>x[2]),q=z.filter(x=>!x[2]);return p.length>2&&q.length>2&&(V(p)-V(q))*df>0}))return c;
