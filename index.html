@@ -167,6 +167,7 @@ video{width:100%;max-height:48vh;border-radius:22px;background:#000;margin:8px 0
 .snb{margin:auto 0;display:flex;flex-direction:column;align-items:center}.snb img{filter:brightness(.82);-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent);mask-image:radial-gradient(closest-side,#000 80%,transparent);margin-bottom:18px}#snt{font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.snb b{font-size:20px;margin-top:10px}.snb small{color:#a79fca;margin-top:4px}
 .snr{width:100%;max-width:320px;display:flex;flex-direction:column;gap:8px}.snr button{width:100%;min-height:52px;background:#2f2853;color:#e4def8;box-shadow:none}.snr .snp{background:none;color:#a79fca}
 .szmq{margin:12px 0 6px;font-weight:600}.szaw{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:6px;margin-bottom:14px}.szaw button{padding:10px 2px;font-size:14px;min-width:0;white-space:nowrap}.szaw .on{background:linear-gradient(145deg,var(--leaf2),var(--leaf));color:var(--on-leaf);font-weight:700}
+.bkw::first-letter{text-transform:uppercase}.bkn b{display:block;margin-bottom:2px}.bkf{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--soft);font-weight:500;cursor:pointer;position:relative;margin:10px 0}.bkf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.bkf:focus-within{outline:3px solid var(--leaf);outline-offset:2px}.bkd{margin-top:16px}.bkd summary{cursor:pointer;padding:12px 0;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -175,7 +176,7 @@ video{width:100%;max-height:48vh;border-radius:22px;background:#000;margin:8px 0
 <main id="v"></main><nav id="nav" aria-label="Main"></nav><div id="sh"></div><div id="fo"></div><div id="sn"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const D=()=>({clips:[],groups:[],lists:[],plan:{},log:{},supps:[],weights:[],meds:[],doselog:[],cycle:{periods:[],len:28,plen:5,fertile:false,sym:{}},wunit:'lb',height:'',meas:{unit:'',log:{},custom:[]},goals:{water:2000,protein:100,cal:2000,steps:0},sleep:{},skin:{}});
+const D=()=>({clips:[],groups:[],lists:[],plan:{},log:{},supps:[],weights:[],meds:[],doselog:[],cycle:{periods:[],len:28,plen:5,fertile:false,sym:{}},wunit:'lb',height:'',meas:{unit:'',log:{},custom:[]},goals:{water:2000,protein:100,cal:2000,steps:0},sleep:{},skin:{},bk:{}});
 let S;try{S=JSON.parse(localStorage.getItem('mb'))}catch(e){}
 S=Object.assign(D(),S||{});
 const mig=()=>{if(S.wml)return;if(S.goals.water>0&&S.goals.water<=30)S.goals.water*=250;for(const k in S.log){const w=S.log[k].water;if(w>0&&w<=30)S.log[k].water=w*250}S.wml=1};mig();
@@ -183,7 +184,7 @@ S.meas=Object.assign({unit:'',log:{},custom:[]},S.meas||{});
 const fixc=()=>{S.cycle=Object.assign({periods:[],len:28,plen:5,fertile:false,sym:{},cx:{sx:[],mood:[]}},S.cycle||{});S.cycle.cx=Object.assign({sx:[],mood:[]},S.cycle.cx||{})};fixc();
 const fixs=()=>{S.sleep=Object.assign({goal:480,log:{},done:{},fx:[]},S.sleep||{});if(!S.sleep.steps)S.sleep.steps=[['prep','Prepare for tomorrow'],['supp','Take evening supplements'],['skin','Complete evening skincare'],['stretch','Gentle stretching'],['phone','Put away my phone'],['read','Read for 15 minutes'],['lights','Turn off the lights']].map(([id,n])=>({id,n}))};fixs();
 const fixk=()=>{S.skin=Object.assign({am:[['a1','Cleanser'],['a2','Serum'],['a3','Moisturizer'],['a4','Sunscreen']].map(([id,n])=>({id,n,on:'*'})),pm:[['p1','Cleanser','*'],['p2','Exfoliant','E'],['p3','Retinoid','R'],['p4','Hydrating serum','C'],['p5','Moisturizer','*']].map(([id,n,on])=>({id,n,on})),week:[...'CCCCCCC'],pause:'',log:{},chk:{},prods:[],cx:[]},S.skin||{})};fixk();
-const save=()=>{try{localStorage.setItem('mb',JSON.stringify(S))}catch(e){}},uid=()=>Math.random().toString(36).slice(2,9);
+let SVW=0;const save=()=>{try{localStorage.setItem('mb',JSON.stringify(S))}catch(e){if(!SVW){SVW=1;setTimeout(()=>alert('movibloom couldn’t save your last change. Your phone may be out of space. Please make a backup from Goals, then free up some room.'),50)}}},uid=()=>Math.random().toString(36).slice(2,9);
 const day=x=>{x=x||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* the first day sleep counts toward the flower; '' means switched off */
 const szFrom=()=>{if(S.sleep.from===undefined){S.sleep.from=day();save()}};szFrom();
@@ -303,7 +304,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='24 · Dec 18';
+const VER='25 · Dec 18';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -746,7 +747,7 @@ const bar=(v,gl,c)=>`<div class="bar${c||''}"><i style="width:${gl>0?Math.min(10
 return `<div class="hero">${decor(190,-12)}${decor2(70,20)}<div class="row"><div class="brand">${logo(28)}movibloom.</div><button class="glass" data-a="gear">Goals</button></div><h1>${now.toLocaleDateString('en',{weekday:'long'})}</h1><p>${now.toLocaleDateString('en',{month:'long',day:'numeric'})}</p><p class="tg">Move. Grow. Bloom.</p></div>
 <div class="wk">${wk}</div>
 <div class="card bl">${bloom(p,128)}<div><div class="pc">${p}%</div><div class="lbl">${st.done} of ${st.total} goals done</div><div class="lbl">${msg}</div>${p>=100?`<div class="medal">${bloom(100,24,6)}Daily medal earned</div>`:''}</div></div>
-<h3 class="it"><img class="ic" src="icons/workout.png" alt="">Today’s workout</h3>${pl.map(x=>`<div class="card row"><span><b>${esc(x.name)}</b><br><small>${x.items.length} exercises</small>${l.done.includes(x.id)?'<span class="tag">done</span>':''}</span><button class="pb" data-a="pl" data-i="${x.id}">Start</button></div>`).join('')||`<div class="card empty">${sprout()}<p>No workout planned for today.</p><button data-a="cdy" data-i="${d}">Plan today</button></div>`}
+${bkNudge()}<h3 class="it"><img class="ic" src="icons/workout.png" alt="">Today’s workout</h3>${pl.map(x=>`<div class="card row"><span><b>${esc(x.name)}</b><br><small>${x.items.length} exercises</small>${l.done.includes(x.id)?'<span class="tag">done</span>':''}</span><button class="pb" data-a="pl" data-i="${x.id}">Start</button></div>`).join('')||`<div class="card empty">${sprout()}<p>No workout planned for today.</p><button data-a="cdy" data-i="${d}">Plan today</button></div>`}
 <h3>Daily goals</h3><div class="goals">
 <div class="card"><div class="gl"><small class="it">${wbottle(l.water,g.water)}Water</small><button class="plain" data-a="eg" data-i="water">Edit goal</button></div><div class="val">${l.water}<span> / ${g.water} ml</span></div>${bar(l.water,g.water,' sk')}<div class="row"><button data-a="add2" data-i="water:-250">−250</button><button class="pb" data-a="add2" data-i="water:250">+250</button><button class="pb" data-a="add2" data-i="water:500">+500</button></div><div class="row"><input id="in_water" type="number" inputmode="decimal" placeholder="ml" aria-label="Water in ml to add"><button data-a="add" data-i="water">Add</button></div></div>
 <div class="card"><div class="gl"><small class="it">${pshaker(l.protein,g.protein)}Protein</small><button class="plain" data-a="eg" data-i="protein">Edit goal</button></div><div class="val">${l.protein}<span> / ${g.protein} g</span></div>${bar(l.protein,g.protein,' pk')}<div class="row"><input id="in_protein" type="number" inputmode="decimal" placeholder="grams" aria-label="Protein grams to add"><button class="pb" data-a="add" data-i="protein">Add</button></div></div>
@@ -787,9 +788,57 @@ sheet(`<h2>${nw?'New playlist':'Edit playlist'}</h2><label class="f">Name<input 
 <div class="row">${nw?'':'<button data-a="dl">Delete</button>'}<button data-a="sx">Cancel</button><button class="pb" data-a="sl">Save playlist</button></div>`)}
 const rp=()=>{const n=$('#p_name');if(n)P.name=n.value};
 const sgv=()=>{S.goals={water:+$('#g_w').value||0,protein:+$('#g_p').value||0,cal:+$('#g_c').value||0,steps:+$('#g_s').value||0};const h=$('#g_h');if(h)S.height=h.value;const hf=$('#g_hf');if(hf){const ft=+hf.value||0,hi=+$('#g_hi').value||0;S.height=(ft||hi)?ft*12+hi:''}const u=$('#g_u');if(u&&u.value!==S.wunit){const k=u.value==='kg'?0.45359237:1/0.45359237,hk=u.value==='kg'?2.54:1/2.54;S.weights.forEach(x=>x.v=Math.round(x.v*k*10)/10);if(+S.height>0)S.height=Math.round(+S.height*hk*10)/10;S.wunit=u.value}save()};
+/* Backup. S.bk={at: last backup, z: nudge snoozed until}. A data-only file is plain JSON of S. With videos it is "MBV1 " + a 12-digit length + newline + that JSON (plus _v, the list of videos) + the videos one after another. Nothing is uploaded: the file goes to the iPhone share sheet and she picks where it lives. */
+let BKF=null,BKR=null;
+const bkN=(n,w)=>`${n} ${w}${n===1?'':'s'}`,bkMB=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?Math.round(b/1e6)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const bkAgo=t=>{const n=Math.round((pdt(day())-pdt(day(new Date(t))))/864e5);return n<1?'today':n===1?'yesterday':n<14?n+' days ago':n<60?Math.floor(n/7)+' weeks ago':'on '+dlabel(day(new Date(t)),1)};
+const bkDays=o=>{const s=new Set(Object.keys((o.sleep||{}).log||{}));for(const k in o.log||{}){const l=o.log[k]||{};if(l.water||l.protein||l.cal||(l.supp||[]).length||(l.done||[]).length||l.health)s.add(k)}(o.weights||[]).forEach(x=>s.add(x.d));(o.doselog||[]).forEach(x=>s.add(x.d));for(const k in (o.cycle||{}).sym||{})s.add(k);return s.size};
+const bkSum=o=>[bkN(bkDays(o),'day')+' logged',bkN(Object.keys((o.sleep||{}).log||{}).length,'night')+' of sleep',bkN((o.weights||[]).length,'weight'),bkN((o.clips||[]).length,'clip'),bkN((o.lists||[]).length,'playlist')].join(', ');
+const bkV=async()=>{const r=[];for(const c of S.clips)if(c.fid){const b=await idb('get',c.fid);if(b&&b.size)r.push({k:c.fid,b})}return r};
+/* resolves only once the phone has really written it */
+const bkPut=async(k,v)=>{const d=await db;if(!d)throw Error('no storage');return new Promise((r,j)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(v,k);t.oncomplete=()=>r();t.onerror=t.onabort=()=>j(t.error||Error('not saved'))})};
+const bkMsg=t=>{const e=$('#bk_m');if(e)e.textContent=t};
+async function bkFile(vid){const o={...S,bk:{at:Date.now()}},n='movibloom-backup-'+day();
+if(!vid.length)return new File([JSON.stringify(o)],n+'.json',{type:'application/json'});
+o._v=vid.map(x=>({k:x.k,n:x.b.size,t:x.b.type||'video/mp4'}));const j=new Blob([JSON.stringify(o)]);
+return new File(['MBV1 '+String(j.size).padStart(12,'0')+'\n',j,...vid.map(x=>x.b)],n+'-with-videos.movibloom',{type:'application/octet-stream'})}
+async function bkRead(f){const h=await f.slice(0,18).text();let o,off=0;
+if(h.startsWith('MBV1 ')){const n=parseInt(h.slice(5,17),10);o=JSON.parse(await f.slice(18,18+n).text());off=18+n;if(off+(o._v||[]).reduce((a,x)=>a+x.n,0)!==f.size)throw Error('cut')}else o=JSON.parse(await f.text());
+if(!o||!Array.isArray(o.clips)||typeof o.log!=='object')throw Error('not ours');return{o,off,f}}
+const bkUse=o=>{delete o._v;S=Object.assign(D(),o);mig();S.meas=Object.assign({unit:'',log:{},custom:[]},S.meas||{});fixc();fixs();fixk();szFrom();SZD=null;save()};
+function bks(){if($('#g_w'))sgv();BKF=BKR=null;const at=(S.bk||{}).at;
+sheet(`<h2>Backup</h2><div class="card"><small>Last backup</small><div class="val2 bkw">${at?bkAgo(at):'None yet'}</div><p class="mut" style="margin:6px 0 0">Everything in movibloom lives only on this phone. Keep a copy in the Files app, ideally in iCloud Drive, so a lost phone doesn’t mean lost history.</p></div>
+<div id="bk_v"></div><button class="pb" data-a="bkgo" id="bk_b" style="width:100%">Save backup</button><p id="bk_m" class="mut" role="status" style="margin:8px 0"></p><small>The file includes your health, cycle and medication notes, so keep it somewhere private.</small>
+<h3>Restore</h3><p class="mut">Choose a backup file. You’ll see what’s inside before anything changes.</p><label class="bkf"><input id="bk_f" type="file">Choose backup file</label><div id="bk_r" role="status"></div><div id="bk_u"></div>
+<details class="bkd"><summary>Use text instead</summary><textarea id="bk" rows="3" aria-label="Backup text"></textarea><div class="row"><button data-a="cb">Copy as text</button><button data-a="rb">Restore from text</button></div></details>
+<p class="mut" id="stg" style="font-size:13px;margin:12px 0 0"></p><div class="row"><span></span><button data-a="sx">Close</button></div>`);
+bkV().then(v=>{const e=$('#bk_v');if(e&&v.length)e.innerHTML=`<label class="ck" style="margin-bottom:6px"><input type="checkbox" id="bk_i">Include my ${v.length===1?'workout video':v.length+' workout videos'} (${bkMB(v.reduce((a,x)=>a+x.b.size,0))})</label>`});
+idb('get','_undo').then(u=>{const e=$('#bk_u');if(!u||!e)return;if(Date.now()-u.at>7*864e5){idb('del','_undo');return}e.innerHTML=`<div class="row"><small>You restored a backup ${bkAgo(u.at)}.</small><button data-a="bkun">Undo restore</button></div>`})}
+/* show what a backup holds next to what is here now */
+const bkAsk=r=>{BKR=r;const o=r.o,at=(o.bk||{}).at,v=(o._v||[]).length,need=(o.clips||[]).filter(c=>c.fid).length;$('#bk_r').innerHTML=`<div class="card"><b>Backup${at?' from '+dlabel(day(new Date(at)),1):''}</b><p style="margin:4px 0 10px">${bkSum(o)}${v?', '+bkN(v,'video'):''}</p><b>On this phone now</b><p style="margin:4px 0 10px">${bkSum(S)}</p>${need>v?`<small>${v?'Some':'Your'} workout videos aren’t in this file. Any still on this phone will keep working.</small>`:''}<div class="row" style="margin-bottom:0"><button data-a="bkx">Cancel</button><button class="pb" data-a="bkrs">Replace with backup</button></div></div>`;$('#bk_r').scrollIntoView({block:'nearest'})};
+const bkDue=()=>{const b=S.bk||{};return Date.now()>(b.z||0)&&(!b.at||Date.now()-b.at>14*864e5)&&bkDays(S)>=3};
+const bkNudge=()=>bkDue()?`<div class="card bkn"><b>${S.bk&&S.bk.at?'Last backup was '+bkAgo(S.bk.at):'Your history isn’t backed up yet'}</b><small>It takes a few seconds and keeps everything safe if your phone is lost.</small><div class="row" style="margin-bottom:0"><button data-a="bkno">Not now</button><button class="pb" data-a="bks">Back up</button></div></div>`:'';
+document.addEventListener('change',async e=>{if(e.target.id==='bk_i'){BKF=null;$('#bk_b').textContent='Save backup'}if(e.target.id!=='bk_f'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';$('#bk_r').textContent='Reading the file…';
+try{const r=await bkRead(f);if($('#bk_r'))bkAsk(r)}catch(x){BKR=null;if($('#bk_r'))$('#bk_r').textContent=x.message==='cut'?'This file looks incomplete, so nothing was changed. Try another copy.':'That isn’t a movibloom backup, so nothing was changed.'}});
+const bkA={bks,bkx:()=>{BKR=null;$('#bk_r').innerHTML=''},bkno:()=>{S.bk={...S.bk,z:Date.now()+7*864e5};save();R()},
+bkgo:async()=>{const b=$('#bk_b');if(b.disabled)return;b.disabled=true;
+const done=t=>{S.bk={at:Date.now()};save();BKF=null;R();const c=$('#sh .val2');if(c)c.textContent='today';if($('#bk_b'))$('#bk_b').textContent='Save backup';bkMsg(t)};
+try{if(!BKF){const i=$('#bk_i');if(i&&i.checked)bkMsg('Getting your videos ready…');BKF=await bkFile(i&&i.checked?await bkV():[])}
+const f=BKF;let sh=false;try{sh=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(x){}
+if(sh){try{await navigator.share({files:[f]});done('Backup saved. ('+bkMB(f.size)+')')}catch(x){if(x.name==='AbortError')bkMsg('Not saved yet. Tap Save backup when you’re ready.');else if(x.name==='NotAllowedError'){if($('#bk_b'))$('#bk_b').textContent='Ready. Tap to save';bkMsg('')}else sh=false}}
+if(!sh){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);done('Backup file made. Look for '+f.name+' in your Downloads.')}}
+catch(x){BKF=null;bkMsg('Something went wrong, so no backup was made. Try again without videos.')}
+if($('#bk_b'))$('#bk_b').disabled=false},
+bkrs:async()=>{const r=BKR;if(!r)return;BKR=null;const el=$('#bk_r');el.textContent='Restoring…';
+try{await bkPut('_undo',{at:Date.now(),s:JSON.stringify(S)});let p=r.off;for(const v of r.o._v||[]){const b=new Blob([await r.f.slice(p,p+v.n).arrayBuffer()],{type:v.t});p+=v.n;await bkPut(v.k,b);if(urls[v.k]){URL.revokeObjectURL(urls[v.k]);delete urls[v.k]}}
+bkUse(r.o);R();bks();bkMsg('Restored. If something looks wrong, you can undo it below for 7 days.')}
+catch(x){if($('#bk_r'))$('#bk_r').textContent='There wasn’t enough space to restore this, so your data is unchanged.'}},
+bkun:async()=>{const u=await idb('get','_undo');if(!u||!confirm('Go back to what you had before the restore?'))return;const o=JSON.parse(u.s);await idb('del','_undo');bkUse(o);R();bks();bkMsg('Done. Your data is back to how it was before the restore.')},
+cb:()=>{const t=$('#bk');t.value=JSON.stringify({...S,bk:{at:Date.now()}});t.select();try{navigator.clipboard.writeText(t.value).then(()=>bkMsg('Copied. Paste it somewhere safe.')).catch(()=>{})}catch(e){}},
+rb:()=>{let o;try{o=JSON.parse($('#bk').value)}catch(e){}if(o&&Array.isArray(o.clips)&&typeof o.log==='object')bkAsk({o,off:0,f:null});else $('#bk_r').textContent='That text isn’t a valid backup, so nothing was changed.'}};
 function gear(){const g=S.goals;sheet(`<h2>Goals and supplements</h2><div class="grid"><label class="f">Water (ml)<input id="g_w" type="number" value="${g.water}"></label><label class="f">Protein (g)<input id="g_p" type="number" value="${g.protein}"></label><label class="f">Calories<input id="g_c" type="number" value="${g.cal}"></label><label class="f">Steps (0 = off)<input id="g_s" type="number" value="${g.steps||0}"></label><label class="f">Weight unit<select id="g_u"><option value="lb"${S.wunit==='kg'?'':' selected'}>lb</option><option value="kg"${S.wunit==='kg'?' selected':''}>kg</option></select></label>${S.wunit==='kg'?`<label class="f span2">Height (cm, for BMI)<input id="g_h" type="number" inputmode="decimal" value="${S.height||''}"></label>`:`<div class="f span2">Height (for BMI)<div style="display:flex;gap:10px"><label style="flex:1">ft<input id="g_hf" type="number" inputmode="numeric" min="0" max="8" value="${+S.height>0?Math.floor(Math.round(+S.height*10)/10/12+1e-9):''}"></label><label style="flex:1">in<input id="g_hi" type="number" inputmode="decimal" min="0" max="11.9" step="0.5" value="${+S.height>0?Math.round((Math.round(+S.height*10)/10%12)*10)/10:''}"></label></div></div>`}</div>
 <h3>Supplements</h3>${S.supps.map(s=>`<div class="row"><span>${esc(s.time)} · ${esc(s.name)}</span><button data-a="us" data-i="${s.id}">Edit</button></div>`).join('')}<button data-a="us" data-i="">Add supplement</button>
-<h3>Backup</h3><p class="mut">Copy this text somewhere safe. Videos stay in this app on your phone and aren’t included.</p><p class="mut" id="stg" style="font-size:13px;margin:0 0 8px"></p><textarea id="bk" rows="3" aria-label="Backup text"></textarea><div class="row"><button data-a="cb">Show and copy backup</button><button data-a="rb">Restore from text</button></div><div class="row"><span></span><button class="pb" data-a="sg">Save and close</button></div><p class="mut" style="font-size:13px;text-align:center;margin-top:18px">movibloom version ${VER}</p>`)}
+<h3>Backup</h3><div class="row"><small>Last backup: ${S.bk&&S.bk.at?bkAgo(S.bk.at):'none yet'}</small><button data-a="bks">Back up or restore</button></div><div class="row" style="margin-top:22px"><span></span><button class="pb" data-a="sg">Save and close</button></div><p class="mut" style="font-size:13px;text-align:center;margin-top:18px">movibloom version ${VER}</p>`)}
 
 function hl(){sheet(`<h2>Health import</h2><p class="mut">Run your Shortcut, open movibloom, then paste what it copied here.</p><textarea id="h_t" rows="5" placeholder="Steps: 8421&#10;Active: 342&#10;Exercise: 28&#10;Heart rate: 72&#10;Sleep: 7.5&#10;Weight: 170.2" aria-label="Health text from your Shortcut"></textarea><p id="h_m" class="mut" role="status"></p><div class="row"><button data-a="sx">Cancel</button><button class="pb" data-a="hi">Import</button></div>`)}
 let SU;
@@ -804,7 +853,7 @@ const hiw=()=>{const v=$('#u_time').value;document.querySelectorAll('.whn button
 const num=(t,re,dec)=>{const m=t.match(re);if(!m)return'';const v=parseFloat(m[1].replace(/,/g,''));return isNaN(v)?'':dec?Math.round(v*10)/10:Math.round(v)};
 const A={
 t:i=>{tab=i;R();scrollTo(0,0)},gear,hl,us,
-cdt,clg,cse,sym:symLog,...szA,...szB,...dwA,
+cdt,clg,cse,sym:symLog,...szA,...szB,...bkA,...dwA,
 sy:i=>{const k=i.indexOf('|'),g=i.slice(0,k),v=i.slice(k+1);if(g==='flow')SY.flow=SY.flow===v?'':v;else{const a=SY[g],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1)}
 document.querySelectorAll('[data-a=sy]').forEach(b=>{const q=b.dataset.i.indexOf('|'),gg=b.dataset.i.slice(0,q),vv=b.dataset.i.slice(q+1),on=gg==='flow'?SY.flow===vv:SY[gg].includes(vv);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
 ysv:()=>{SY.note=$('#y_n').value.trim();const e={};if(SY.flow)e.flow=SY.flow;if(SY.mood.length)e.mood=SY.mood;if(SY.sx.length)e.sx=SY.sx;if(SY.note)e.note=SY.note;if(Object.keys(e).length)S.cycle.sym[SY.d]=e;else delete S.cycle.sym[SY.d];save();A.sx();R()},
@@ -884,9 +933,18 @@ cm:i=>{cal=new Date(cal.getFullYear(),cal.getMonth()+ +i,1);R()},
 cdy:k=>{DK=k;const pl=S.plan[k]||[];sheet(`<h2>${dlabel(k,1)}</h2>${S.cycle.sym[k]?`<p class="mut" style="margin:0 0 8px">${esc(symSum(S.cycle.sym[k]))}${S.cycle.sym[k].note?' · “'+esc(S.cycle.sym[k].note)+'”':''}</p>`:''}<button data-a="sym" data-i="${k}" style="width:100%;margin-bottom:6px">Log cycle symptoms${S.cycle.sym[k]?' (edit)':''}</button><h3 style="margin:12px 0 4px;font-size:17px">Workout plan</h3>${S.lists.map(p=>`<label class="ck"><input type="checkbox" name="dp" value="${p.id}" ${pl.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')||'<p class="mut">Create a playlist first.</p>'}<div class="row"><button data-a="sx">Cancel</button><button class="pb" data-a="sd">Save plan</button></div>`)},
 sd:()=>{S.plan[DK]=[...document.querySelectorAll('[name=dp]:checked')].map(x=>x.value);save();A.sx();R()},
 sg:()=>{sgv();A.sx();R()},
-cb:()=>{const t=$('#bk');t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{})}catch(e){}},
-rb:()=>{try{const o=JSON.parse($('#bk').value);if(o&&Array.isArray(o.clips)){S=Object.assign(D(),o);mig();fixc();fixs();fixk();szFrom();save();A.sx();R()}}catch(e){$('#bk').value='That text isn’t a valid backup.'}}
 };
+/* ask before anything is deleted for good; the question says what goes with it ('' = nothing to lose, so don't ask) */
+const ASK={wx:i=>`Delete your weight for ${dlabel(i,1)}?`,
+mlx:i=>{const x=S.doselog.find(y=>y.id===i);return x?`Delete the dose logged for ${dlabel(x.d,1)}?`:''},
+emd:()=>{const n=S.doselog.filter(x=>x.mid===ME.id).length;return `Delete ${ME.name}${n?` and its whole dose history (${plural(n,'dose')})`:''}? This can’t be undone.`},
+cdl:i=>`Delete the period that started ${dlabel(i,1)}?`,
+ysx:()=>S.cycle.sym[SY.d]?`Clear everything logged for ${dlabel(SY.d,1)}?`:'',
+udl:()=>`Delete ${SU.name}? It will also stop counting in past days.`,
+dg:()=>{const g=S.groups.find(x=>x.id===filt);return g?`Delete the group ${g.name}? The clips in it stay in your library.`:''},
+dc:()=>{const n=S.lists.filter(p=>p.items.includes(E.id)).length;return `Delete ${E.title||'this clip'}${E.fid?' and its video':''}?${n?` It will also leave ${plural(n,'playlist')}.`:''} This can’t be undone.`},
+dl:()=>`Delete the playlist ${P.name||''}? The clips in it stay in your library.`};
+for(const k in ASK){const f=A[k];A[k]=i=>{const q=ASK[k](i);if(!q||confirm(q))f(i)}}
 document.addEventListener('click',e=>{const ch=e.target.closest('#wch');if(ch&&WP.length){const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*340;let bi=0;WP.forEach((q,i)=>{if(Math.abs(q.x-x)<Math.abs(WP[bi].x-x))bi=i});wsel(bi);return}const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.i)});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[role=button][data-a]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
 document.addEventListener('input',e=>{if(e.target.id==='u_time')hiw();if(e.target.id==='q'){q=e.target.value;$('#cl').innerHTML=clist();mvKick()}if(e.target.id==='e_url')urlChk();if(e.target.id==='e_title')mvGuess();if(e.target.id==='e_start'||e.target.id==='e_end')trimDraw()});
