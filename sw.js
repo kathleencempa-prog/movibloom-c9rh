@@ -1,9 +1,9 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v19';
+const CACHE = 'mb-v20';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/water.png', './icons/protein.png', './icons/calories.png', './icons/workout.png', './icons/supplements.png',
-  './icons/menstrual.png', './icons/follicular.png', './icons/ovulation.png', './icons/luteal.png'];
+  './icons/menstrual.png', './icons/follicular.png', './icons/ovulation.png', './icons/luteal.png', './icons/sleep.png'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the phone's 10-minute saved copy, so a new version is really new.
