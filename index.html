@@ -130,7 +130,8 @@ video{width:100%;max-height:48vh;border-radius:22px;background:#000;margin:8px 0
 .mvai{background:var(--surface);border:1.5px solid var(--petal);border-radius:18px;padding:10px 14px;margin:10px 0;font-size:15px;line-height:1.45}
 .cc .bd{overflow:hidden}
 .mb3{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:8px;margin:14px 0 8px}
-.hr{border:0;border-top:1px solid var(--line);margin:14px 0}.mt.mw{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:12px 14px;margin-top:14px}.mt.mw small{width:100%}.mt.mw b{font-size:24px}
+.hr{border:0;border-top:1px solid var(--line);margin:14px 0}.mt.mw{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:12px 14px;margin-top:14px}.mt.mw small{width:100%}
+.mw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mw2 .mt.mw{align-content:flex-start;padding:12px}.mt.mw b{font-size:24px}
 .mcol{display:flex;flex-direction:column;gap:8px;min-width:0}.mcol .mt,.mc3 .mt,.mrow .mt{min-height:78px}
 .mfig{display:flex;align-items:center}.mfig svg{display:block;width:100%;height:auto}
 .mc3,.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.mrow{margin:8px 0 0}
@@ -363,7 +364,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='47 · Dec 19';
+const VER='48 · Dec 19';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
@@ -397,7 +398,7 @@ sheet(`<button class="plain" data-a="bmb" style="padding-left:0">‹ Body</butto
 <div class="grid">${tile('Starting weight',st?f1(st.v)+' '+u:'n/a')}${tile('Current weight',cur?f1(cur.v)+' '+u:'n/a')}${tile('Change',cur?arrow(ch)+' '+f1(Math.abs(ch))+' '+u:'n/a')}${tile('Weekly average',wk==null?'n/a':arrow(wk)+' '+f1(Math.abs(wk))+' '+u)}${b1!=null?tile('BMI',f1(b1))+tile('BMI change',b0!=null?arrow(b1-b0)+' '+f1(Math.abs(b1-b0)):'n/a'):''}</div>
 <button class="pb" data-a="wl" style="width:100%;margin-top:14px">Log today’s weight</button>
 <h3>History</h3>${all.slice().reverse().slice(0,40).map(x=>`<div class="row"><span>${dlabel(x.d,1)}</span><span><b>${f1(x.v)} ${u}</b> <button class="plain" data-a="wx" data-i="${x.d}" aria-label="Delete ${dlabel(x.d,1)}">✕</button></span></div>`).join('')||'<p class="mut">No entries yet.</p>'}
-${S.height>0?'':'<p class="mut">Add your height under Goals to see BMI.</p>'}<div class="row"><span></span><button data-a="sx">Close</button></div>`);
+${S.height>0?'':'<button class="plain" data-a="bmh" data-i="w" style="padding-left:0">Add your height to see BMI</button>'}<div class="row"><span></span><button data-a="sx">Close</button></div>`);
 if(WP.length)wsel(WP.length-1)}
 const spark=pts=>{if(pts.length<2)return '';const vs=pts.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=pts.length;return `<svg viewBox="0 0 300 48" width="100%" height="48" preserveAspectRatio="none" aria-hidden="true" style="display:block;margin:8px 0"><polyline fill="none" style="stroke:var(--leaf)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts.map((q,i)=>`${(i/(n-1)*296+2).toFixed(1)},${(44-(q.v-lo)/rg*40).toFixed(1)}`).join(' ')}"/></svg>`};
 const wcard=()=>{const all=wsorted();if(!all.length)return `<h3>Weight</h3><div class="card empty">${sprout()}<p>Log your weight to see your trend.</p><button class="pb" data-a="wl">Log weight</button></div>`;
@@ -415,6 +416,10 @@ const bmPrev=k=>{const l=bmList(k);return l.length>1?l[l.length-2]:null};
 const bmPut=(k,d,v)=>{const a=(S.meas.log[k]||[]).filter(x=>x.d!==d);a.push({d,v:Math.round(v*10)/10});S.meas.log[k]=a};
 const bmWhr=()=>{const w=bmLast('waist'),h=bmLast('hip');return w&&h&&h.v>0?w.v/h.v:null};
 const bmCh=k=>{const c=bmLast(k),p=bmPrev(k);return c&&p&&Math.round((c.v-p.v)*10)?`<em>${arrow(c.v-p.v)} ${f1(Math.abs(c.v-p.v))}</em>`:''};
+/* One height for the whole app: S.height, in inches with lb or cm with kg. Body shows it in the unit picked there. */
+const bmHin=()=>{const h=+S.height;return h>0?(S.wunit==='kg'?h/2.54:h):0};
+const bmHs=(a='<span>',b='</span>')=>{const n=bmHin();if(!n)return '';if(bmU()==='cm')return `${S.wunit==='kg'?f1(+S.height):Math.round(n*5.08)/2}${a} cm${b}`;const r=Math.round(n*2)/2;return `${Math.floor(r/12)}${a} ft${b} ${r%12}${a} in${b}`};
+const bmBmi=()=>{const w=wsorted().pop(),b=w&&bmi(w.v);return b?f1(b):''};
 const bmTile=k=>{const c=bmLast(k);return `<button class="mt" data-a="bmd" data-i="${k}"><small>${esc(bmName(k))}</small><b>${c?f1(c.v):'—'}${c?`<span> ${bmU()}</span>`:''}</b>${bmCh(k)}</button>`};
 const bmFig=()=>{const has=k=>!!bmLast(k),tape=(k,x1,x2,y)=>has(k)?`<path d="M${x1} ${y} Q${(x1+x2)/2} ${y+4} ${x2} ${y}" fill="none" style="stroke:var(--coral)" stroke-width="1.6" stroke-dasharray="2.5 2"/>`:'';
 /* Her figure, after the picture she chose: skin, brown hair in a top bun, sage sports bra and shorts. Left halves are drawn once and mirrored. */
@@ -442,12 +447,14 @@ return `<div class="card"><div class="gl"><b style="font:700 18px var(--fd)">Wai
 <div class="whr"><i class="w1" style="width:${P(.8)}%"></i><i class="w2" style="width:${P(.85)-P(.8)}%"></i><i class="w3" style="width:${100-P(.85)}%"></i><s style="left:${P(.8)}%">0.80</s><s style="left:${P(.85)}%">0.85</s>${pos!=null?`<b style="left:${pos}%" aria-hidden="true"></b>`:''}</div>
 <div class="whl"><span>Lower</span><span>Moderate</span><span>Higher</span></div>
 <p class="mut" style="font-size:14px;margin:10px 0 0">${r==null?'Log your waist and hips to see it.':'Waist ÷ hips. The WHO guide for women: 0.80 or less is lower health risk, 0.81 to 0.85 moderate, above 0.85 higher. It’s one rough sign, not a diagnosis.'}</p></div>`};
-function bmbody(){const u=bmU(),wl=wsorted(),wc=wl[wl.length-1],wp=wl[wl.length-2];sheet(`<div class="gl"><h2 style="margin:0">Body</h2><div class="seg" role="group" aria-label="Unit">${['in','cm'].map(x=>`<button class="${x===u?'on':''}" data-a="bmun" data-i="${x}" aria-pressed="${x===u}">${x}</button>`).join('')}</div></div><p class="mut" style="margin:6px 0 0">Tap any box to see how it’s changed.</p>
-<button class="mt mw" data-a="wdet"><small>Weight</small><b>${wc?f1(wc.v):'—'}${wc?`<span> ${wU()}</span>`:''}</b>${wc&&wp&&Math.round((wc.v-wp.v)*10)?`<em>${arrow(wc.v-wp.v)} ${f1(Math.abs(wc.v-wp.v))}</em>`:''}</button>
+function bmbody(){const u=bmU(),wl=wsorted(),wc=wl[wl.length-1],wp=wl[wl.length-2];sheet(`<div class="gl"><h2 style="margin:0">Body</h2><div class="seg" role="group" aria-label="Unit">${['in','cm'].map(x=>`<button class="${x===u?'on':''}" data-a="bmun" data-i="${x}" aria-pressed="${x===u}">${x}</button>`).join('')}</div></div><p class="mut" style="margin:6px 0 0">Tap any box to open it.</p>
+<div class="mw2"><button class="mt mw" data-a="wdet"><small>Weight</small><b>${wc?f1(wc.v):'—'}${wc?`<span> ${wU()}</span>`:''}</b>${wc&&wp&&Math.round((wc.v-wp.v)*10)?`<em>${arrow(wc.v-wp.v)} ${f1(Math.abs(wc.v-wp.v))}</em>`:''}</button><button class="mt mw" data-a="bmh" data-i="b"><small>Height</small><b>${bmHs()||'—'}</b>${bmHin()?(bmBmi()?`<em style="color:var(--mut)">BMI ${bmBmi()}</em>`:''):'<em>Add</em>'}</button></div>
 <div class="mb3"><div class="mcol">${BML.map(bmTile).join('')}</div><div class="mfig">${bmFig()}</div><div class="mcol">${BMR.map(bmTile).join('')}</div></div>
 <div class="mc3">${S.meas.custom.map(c=>bmTile(c.k)).join('')}<button class="mt madd" data-a="bmadd">+ Add a part</button></div>
 ${bmWhrCard()}<div class="row"><button data-a="sx">Close</button><button class="pb" data-a="bmlog">Log</button></div>`)}
-let BMK='';
+let BMK='',BMH='b';
+function bmhS(){const n=bmHin(),r=Math.round(n*2)/2,cm=bmU()==='cm';sheet(`<h2>Height</h2><p class="mut">You only need to add this once. It’s used with your weight to work out your BMI.</p>${cm?`<label class="f">Height (cm)<input id="bmh_c" type="number" inputmode="decimal" step="0.5" value="${bmHs('|').split('|')[0]}"></label>`:`<div style="display:flex;gap:10px"><label class="f">Feet<input id="bmh_f" type="number" inputmode="numeric" min="0" max="8" value="${n?Math.floor(r/12):''}"></label><label class="f">Inches<input id="bmh_i" type="number" inputmode="decimal" min="0" max="11.5" step="0.5" value="${n?r%12:''}"></label></div>`}<p id="bmh_m" class="mut" role="status"></p><div class="row"><button data-a="bmhx">Cancel</button><button class="pb" data-a="bmhs">Save</button></div>${n?'<button class="plain" data-a="bmhd" style="padding-left:0">Remove height</button>':''}`)}
+const bmhB=()=>BMH==='b'?bmbody():BMH==='w'?wdet():A.sx();
 function bmdet(k){BMK=k;CHU=bmU();const all=bmList(k),pts=wrange(all),u=bmU(),n=bmName(k),cur=pts.length?pts[pts.length-1]:null,st=pts.length?pts[0]:null,ch=cur&&st?cur.v-st.v:0,cu=S.meas.custom.find(c=>c.k===k),tile=(a,b)=>`<div class="card"><small>${a}</small><div class="val2">${b}</div></div>`;
 sheet(`<button class="plain" data-a="bmb" style="padding-left:0">‹ Body</button><h2>${esc(n)}</h2><div class="chips">${Object.keys(WR).map(x=>`<button class="${x===wr?'on':''}" data-a="bmrg" data-i="${x}">${x}</button>`).join('')}</div>${cur?`<small>Current</small><div class="big2">${f1(cur.v)} <span>${u}</span>${st!==cur?` <span class="dl">${arrow(ch)} ${f1(Math.abs(ch))} ${u}</span>`:''}</div>`:''}<div class="card">${wchart(pts,n)}<div id="wro" class="wro" aria-live="polite"></div></div>
 ${all.length?`<div class="grid">${tile('Starting',st?f1(st.v)+' '+u:'n/a')}${tile('Change',st&&cur?(ch?arrow(ch)+' ':'')+f1(Math.abs(ch))+' '+u:'n/a')}</div>`:''}
@@ -481,6 +488,7 @@ if(!tuO('body')){const c=all[all.length-1],ch=c?c.v-all[0].v:0,k=['waist','hip',
 if(!all.length&&!ks.length)return `${tuH('body',bic,'Body')}<div class="card empty">${sprout()}<p>Track your weight, waist, hips and more, and watch how they change.</p><button class="pb" data-a="bmlog">Log weight or measurements</button><p style="margin:12px 0 0"><button class="plain" data-a="bmb">See the body chart</button></p></div>${tuL('body')}`;
 let w;if(all.length){const cur=all[all.length-1],st=all[0],ch=cur.v-st.v;w=`<div class="gl"><small>Weight</small><button class="plain" data-a="wdet">Details</button></div><div class="big2">${f1(cur.v)} <span>${u}</span></div><div class="mut">${ch===0?'No change since the first entry':`${arrow(ch)} ${f1(Math.abs(ch))} ${u} since ${dlabel(st.d,1)}`}</div>${spark(all.slice(-30))}`}
 else w=`<div class="gl"><small>Weight</small></div><p class="mut" style="margin:4px 0 0">Log your weight to see your trend.</p>`;
+w+=`<div class="gl" style="margin-top:6px"><small>Height</small><button class="plain" data-a="bmh" data-i="t" aria-label="${bmHin()?`Height ${bmHs('','')}, change`:'Add your height'}">${bmHs('','')||'Add'}</button></div>`;
 let m;if(ks.length){const show=['waist','hip','chest'].filter(k=>bmLast(k)),pick=(show.length?show:ks).slice(0,3),r=bmWhr();m=`<div class="gl"><small>Measurements</small><button class="plain" data-a="bmb">See all</button></div><div class="mrow">${pick.map(k=>`<button class="mt" data-a="bmd" data-i="${k}"><small>${esc(bmName(k))}</small><b>${f1(bmLast(k).v)}<span> ${bmU()}</span></b>${bmCh(k)}</button>`).join('')}</div>${r!=null?`<p class="mut" style="margin:8px 0 0">Waist-to-hip ratio ${r.toFixed(2)}</p>`:''}`}
 else m=`<div class="gl"><small>Measurements</small><button class="plain" data-a="bmb">Open</button></div><p class="mut" style="margin:4px 0 0">Add your waist, hips, arms and more.</p>`;
 const ds=[all.length?all[all.length-1].d:'',...ks.map(k=>bmLast(k).d)].filter(Boolean).sort(),last=ds[ds.length-1];
@@ -1499,7 +1507,8 @@ csv:()=>{const c=S.cycle;c.len=Math.min(60,Math.max(15,parseInt($('#s_len').valu
 wdet,wl:()=>{const last=wsorted().slice(-1)[0];sheet(`<h2>Log weight</h2><label class="f">Weight (${wU()})<input id="w_v" type="number" inputmode="decimal" step="0.1" value="${last?f1(last.v):''}"></label><label class="f">Day<input id="w_d" type="date" value="${day()}" max="${day()}"></label><p id="w_m" class="mut" role="status"></p><div class="row"><button data-a="sx">Cancel</button><button class="pb" data-a="wsv">Save</button></div>`)},
 wsv:()=>{const v=parseFloat($('#w_v').value),d=$('#w_d').value||day();if(!(v>0)){$('#w_m').textContent='Enter your weight as a number.';return}S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,v:Math.round(v*10)/10});save();wdet();R()},
 wrg:i=>{wr=i;wdet()},
-bmb:()=>bmbody(),bmd:k=>bmdet(k),bmrg:i=>{wr=i;bmdet(BMK)},
+bmb:()=>bmbody(),bmh:i=>{BMH=i||'b';bmhS()},bmhx:()=>bmhB(),bmhd:()=>{S.height='';save();bmhB();R()},
+bmhs:()=>{const c=$('#bmh_c'),n=c?(parseFloat(c.value)||0)/2.54:(parseFloat($('#bmh_f').value)||0)*12+(parseFloat($('#bmh_i').value)||0);if(!(n>=36&&n<=96)){$('#bmh_m').textContent=c?'Enter your height in cm, like 165.':'Enter your height in feet and inches, like 5 and 5.';return}S.height=Math.round((S.wunit==='kg'?n*2.54:n)*100)/100;save();bmhB();R()},bmd:k=>bmdet(k),bmrg:i=>{wr=i;bmdet(BMK)},
 bmsv:()=>{const v=parseFloat($('#bm_v').value),d=$('#bm_d').value||day();if(!(v>0)){$('#bm_m').textContent='Enter the measurement as a number.';return}S.meas.unit=bmU();bmPut(BMK,d,v);save();bmdet(BMK);R()},
 bmx:i=>{S.meas.log[BMK]=(S.meas.log[BMK]||[]).filter(x=>x.d!==i);save();bmdet(BMK);R()},
 bmlog:()=>{const u=bmU(),lw=wsorted().slice(-1)[0];sheet(`<h2>Log body</h2><p class="mut">Fill in what you measured. Leave the rest empty.</p><label class="f">Day<input id="bml_d" type="date" value="${day()}" max="${day()}"></label><div class="grid"><label class="f span2">Weight (${wU()})<input id="bml_w" type="number" inputmode="decimal" step="0.1" placeholder="${lw?f1(lw.v):''}"></label>${bmParts().map(([k,n])=>{const c=bmLast(k);return `<label class="f">${esc(n)} (${u})<input data-bmk="${k}" type="number" inputmode="decimal" step="0.1" placeholder="${c?f1(c.v):''}"></label>`}).join('')}</div><p id="bml_m" class="mut" role="status"></p><div class="row"><button data-a="bmb">Cancel</button><button class="pb" data-a="bmls">Save</button></div>`)},
