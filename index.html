@@ -422,24 +422,24 @@ const MZF=[{s:'icons/mzf.jpg',m:'icons/mzf-m.png',w:374,c:184.5,a:{
  shoulders:[[100,196],[84,194],[70,204],[62,222],[60,245],[66,268],[76,278],[88,262],[98,238],[106,214]],
  biceps:[[62,262],[54,290],[48,320],[40,360],[32,400],[26,440],[22,478],[52,482],[62,450],[76,410],[90,370],[98,330],[102,290],[98,262],[86,270]],
  chest:[[106,206],[128,198],[150,212],[184.5,222],[184.5,302],[150,302],[118,300],[104,282],[100,250]],
- serratus:[[110,302],[140,304],[146,330],[142,370],[116,372],[106,340]],
- abs:[[146,305],[184.5,306],[184.5,468],[162,456],[154,420],[148,372],[148,330]],
- obliques:[[108,372],[146,372],[152,400],[156,446],[138,448],[114,430],[106,400]],
+ serratus:[[110,318],[140,320],[146,345],[142,385],[116,385],[106,352]],
+ abs:[[148,325],[184.5,325],[184.5,448],[164,440],[156,410],[150,372],[148,345]],
+ obliques:[[108,372],[146,375],[150,400],[150,428],[134,432],[114,420],[106,395]],
  hipflex:[[104,432],[138,450],[164,466],[172,494],[150,502],[124,484],[100,460]],
- quads:[[88,468],[108,482],[134,500],[164,508],[178,530],[178,560],[175,610],[165,650],[150,665],[125,665],[108,650],[95,610],[88,560],[84,510]],
+ quads:[[88,512],[110,516],[134,520],[164,526],[178,540],[178,560],[175,610],[165,650],[150,665],[125,665],[108,650],[95,610],[88,560],[84,530]],
  calves:[[100,700],[112,690],[150,690],[162,705],[160,760],[152,810],[142,860],[118,860],[106,810],[98,760]]},
- L:[['shoulders',90,222,196],['biceps',72,342,318],['abs',172,417,440],['hipflex',128,482,562],['quads',122,610,684]],
- R:[['chest',140,262,236],['serratus',124,340,352],['obliques',126,416,468],['calves',122,770,780]]},
+ L:[['shoulders',90,222,196],['biceps',72,342,318],['abs',172,390,440],['hipflex',128,482,562],['quads',122,610,684]],
+ R:[['chest',140,262,236],['serratus',124,340,352],['obliques',128,398,468],['calves',122,770,780]]},
  {s:'icons/mzb.jpg',m:'icons/mzb-m.png',w:386,c:193,a:{
  shoulders:[[95,215],[110,205],[130,212],[118,240],[112,262],[100,270],[88,258],[82,235]],
  traps:[[140,212],[150,200],[165,190],[193,178],[193,300],[180,282],[162,248]],
  rotator:[[114,244],[130,226],[150,234],[160,258],[152,284],[128,290],[114,272]],
- lats:[[116,292],[150,290],[176,300],[193,316],[193,420],[170,410],[145,405],[125,380],[118,340]],
+ lats:[[116,292],[150,290],[176,300],[193,316],[193,405],[170,400],[145,396],[125,380],[118,340]],
  triceps:[[88,258],[100,272],[112,268],[115,300],[110,340],[100,380],[85,420],[70,460],[55,500],[40,505],[42,470],[55,420],[68,370],[76,320],[80,280]],
  glutes:[[120,425],[150,430],[193,432],[193,520],[175,535],[150,540],[120,530],[105,500],[100,460],[108,435]],
- hamstrings:[[100,520],[125,535],[160,545],[190,545],[185,600],[175,650],[165,690],[130,690],[110,650],[102,600]],
+ hamstrings:[[100,532],[125,540],[160,546],[190,546],[185,600],[175,650],[165,690],[130,690],[110,650],[102,600]],
  calves:[[105,690],[130,695],[165,690],[170,720],[162,780],[150,830],[140,860],[120,860],[110,820],[100,760],[100,720]]},
- L:[['rotator',131,262,236],['triceps',66,395,400],['glutes',132,489,540],['calves',120,787,790]],
+ L:[['rotator',131,262,236],['triceps',80,340,400],['glutes',132,489,540],['calves',120,787,790]],
  R:[['traps',150,232,216],['lats',160,337,350],['hamstrings',134,630,640]]}];
 const MZL={shoulders:['Shoulders','(Deltoids)'],chest:['Chest','(Pectorals)'],biceps:['Arms','(Biceps)'],abs:['Core','(Abdominals)'],serratus:['Serratus Anterior',''],obliques:['Obliques','(External Obliques)'],hipflex:['Hips','(Hip Flexors)'],quads:['Thighs','(Quadriceps)'],calves:['Calves','(Gastrocnemius & Soleus)'],rotator:['Rotator Cuff','(Infraspinatus & Teres Minor)'],traps:['Upper Back','(Trapezius)'],lats:['Back','(Latissimus Dorsi)'],triceps:['Arms','(Triceps)'],glutes:['Glutes','(Gluteals)'],hamstrings:['Hamstrings','']};
 const mzW=(t,n)=>{const o=[];let c='';t.split(' ').forEach(w=>{if(c&&(c+' '+w).length>n){o.push(c);c=w}else c=c?c+' '+w:w});if(c)o.push(c);return o};
@@ -506,7 +506,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='65 · Dec 23';
+const VER='66 · Dec 24';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
