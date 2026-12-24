@@ -1,9 +1,10 @@
 /* movibloom offline helper.
    Change CACHE (e.g. mb-v2, mb-v3...) every time you publish a new version. */
-const CACHE = 'mb-v64';
+const CACHE = 'mb-v65';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/water.png', './icons/protein.png', './icons/calories.png', './icons/health.jpg', './icons/body.jpg', './icons/wo-default.jpg', './icons/wo-next.jpg', './icons/wo-on.jpg', './icons/wo-done.jpg', './icons/wo-goal.jpg', './icons/wo-rest.jpg', './icons/supplements.png',
-  './icons/menstrual.png', './icons/follicular.png', './icons/ovulation.png', './icons/luteal.png', './icons/sl-rested.jpg', './icons/sl-fair.jpg', './icons/sl-low.jpg', './icons/sl-woke.jpg', './icons/sl-day.jpg', './icons/sl-afternoon.jpg', './icons/sl-evening.jpg', './icons/sl-bed.jpg', './icons/sl-mask.jpg', './icons/sl-list.jpg', './icons/sl-goal.jpg'];
+  './icons/menstrual.png', './icons/follicular.png', './icons/ovulation.png', './icons/luteal.png', './icons/sl-rested.jpg', './icons/sl-fair.jpg', './icons/sl-low.jpg', './icons/sl-woke.jpg', './icons/sl-day.jpg', './icons/sl-afternoon.jpg', './icons/sl-evening.jpg', './icons/sl-bed.jpg', './icons/sl-mask.jpg', './icons/sl-list.jpg', './icons/sl-goal.jpg',
+  './icons/mzf.jpg', './icons/mzf-m.png', './icons/mzb.jpg', './icons/mzb-m.png'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the phone's 10-minute saved copy, so a new version is really new.
