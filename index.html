@@ -506,7 +506,7 @@ E.tid=TTR[url]&&TTR[url]!=='x'?TTR[url]:(ttId(url)?'':E.tid&&/tiktok\.com/.test(
 const v=own?null:vOf({url,tid:E.tid}),key=v?v.p+v.id:(!own&&TTR[url]==='x'?'x':'');if(key===(w.dataset.id||''))return;w.dataset.id=key;delete YT.ey;
 if(!v){w.innerHTML=key==='x'?'<p class="mut">This TikTok link didn’t open here. In TikTok tap Share, then Copy link, and paste that.</p>':'';if($('#ep').hidden){TR.d=0;$('#trim').hidden=true}mvGuess();return}
 w.innerHTML=vFrame(v,0,'ey',v.p==='tt')+`<small id="ytn">${v.p==='tt'?'When the video starts, drag the slider to pick your part.':'Tap ▶ on the video once, then drag the slider to pick your part.'}</small>`;const s0=parseFloat($('#e_start').value)||0;vBind('ey',v.p,s0,parseFloat($('#e_end').value)||0,d=>{trimInit(d);if(s0)vCmd('ey','seek',s0)});if(v.p==='tt')setTimeout(()=>{const f=$('#ey');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})},400);mvGuess()}
-const VER='66 · Dec 24';
+const VER='67 · Dec 24';
 const T=[['today','Today'],['lib','Library'],['lists','Playlists'],['cal','Calendar']];
 
 const pdt=s=>new Date(s+'T12:00:00');
